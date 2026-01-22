@@ -46,8 +46,11 @@ class Sam3Processor:
 
         if isinstance(image, PIL.Image.Image):
             width, height = image.size
-        elif isinstance(image, (torch.Tensor, np.ndarray)):
+        elif isinstance(image, torch.Tensor):
             height, width = image.shape[-2:]
+        elif isinstance(image, np.ndarray):
+            height, width = image.shape[-2:]
+            image = torch.from_numpy(image)
         else:
             raise ValueError("Image must be a PIL image or a tensor")
 
